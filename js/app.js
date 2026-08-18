@@ -2,6 +2,9 @@
 
 const save = loadState();
 const digest = catchUp(save);
+/* persist straight away: if the tab is closed before the first autosave,
+   the missed hours must not get simulated a second time on the next visit. */
+saveState(save);
 
 const el = (id) => document.getElementById(id);
 const cards = {};
