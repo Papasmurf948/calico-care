@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calico Care - Nala &amp; Suki</title>
+<meta name="description" content="A tiny living home for two calico cats. Feed them, water them, scoop the tray, play with the feather.">
+<meta name="theme-color" content="#1b1030">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>CALICO<span>CARE</span></h1>
+  <div class="meters">
+    <span class="chip" id="day">Day 1</span>
+    <span class="chip" id="clock">00:00</span>
+    <span class="chip coins"><b id="coins">0</b>c</span>
+  </div>
+</header>
+
+<main>
+  <section class="room-wrap">
+    <div class="room">
+      <canvas id="canvas"></canvas>
+      <div id="play-hint" class="play-hint">DRAG THE FEATHER</div>
+    </div>
+    <p class="tip">Tap a cat to pet her. Tap the bowls or the tray to top them up.</p>
+  </section>
+
+  <section class="supplies">
+    <div class="supply">
+      <span>BOWL</span>
+      <span class="track"><span class="fill" id="food-level"></span></span>
+      <button id="act-food">FILL</button>
+    </div>
+    <div class="supply">
+      <span>WATER</span>
+      <span class="track"><span class="fill blue" id="water-level"></span></span>
+      <button id="act-water">FRESH</button>
+    </div>
+    <div class="supply">
+      <span>TRAY</span>
+      <span class="track"><span class="fill green" id="litter-level"></span></span>
+      <button id="act-scoop">SCOOP</button>
+    </div>
+    <button id="act-clean" class="wide danger hidden">CLEAN UP THE MESS</button>
+  </section>
+
+  <section class="cats">
+    <article class="cat-card" id="card-nala">
+      <header>
+        <h2>NALA</h2>
+        <span class="mood"></span>
+      </header>
+      <p class="trait">Quick, nosy, burns through everything twice as fast.</p>
+      <div class="bars"></div>
+      <div class="bond"><span class="track"><span class="fill"></span></span></div>
+      <p class="bond-text"></p>
+      <div class="cat-actions">
+        <button data-act="pet">PET</button>
+        <button data-act="play">PLAY</button>
+        <button data-act="brush">BRUSH</button>
+        <button data-act="treat">TREAT</button>
+        <button data-act="fish" class="hidden">FISH</button>
+      </div>
+    </article>
+
+    <article class="cat-card" id="card-suki">
+      <header>
+        <h2>SUKI</h2>
+        <span class="mood"></span>
+      </header>
+      <p class="trait">Slow, heavy, a committed professional loaf.</p>
+      <div class="bars"></div>
+      <div class="bond"><span class="track"><span class="fill"></span></span></div>
+      <p class="bond-text"></p>
+      <div class="cat-actions">
+        <button data-act="pet">PET</button>
+        <button data-act="play">PLAY</button>
+        <button data-act="brush">BRUSH</button>
+        <button data-act="treat">TREAT</button>
+        <button data-act="fish" class="hidden">FISH</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="controls">
+    <button id="lights-btn">LIGHTS OFF</button>
+    <button id="shop-btn">SHOP</button>
+    <button id="mute-btn">SOUND ON</button>
+    <button id="help-btn">HOW TO</button>
+    <span class="chip">Treats: <b id="treat-count">0</b></span>
+  </section>
+
+  <section class="logwrap">
+    <h3>HOUSE LOG</h3>
+    <ul id="log"></ul>
+  </section>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<div class="panel" id="shop">
+  <div class="panel-inner">
+    <h2>THE SHOP</h2>
+    <p class="small">Coins come from playing, scooping, cleaning and showing up each day.</p>
+    <div id="shop-items"></div>
+    <button id="shop-close" class="wide">CLOSE</button>
+  </div>
+</div>
+
+<div class="panel" id="welcome">
+  <div class="panel-inner">
+    <h2>WHILE YOU WERE OUT</h2>
+    <p class="small">You were gone <b id="welcome-time"></b>.</p>
+    <ul id="welcome-list"></ul>
+    <p id="welcome-need" class="need-line"></p>
+    <button id="welcome-close" class="wide">RIGHT, ON IT</button>
+  </div>
+</div>
+
+<div class="panel" id="help">
+  <div class="panel-inner">
+    <h2>HOW TO CAT</h2>
+    <ul class="help-list">
+      <li>They live in real time. Needs drain whether the tab is open or not, so check in a couple of times a day.</li>
+      <li>Nala drains faster than Suki and moves quicker. Suki sleeps more and pounces wider.</li>
+      <li>Keep the bowl and water topped up and they feed themselves.</li>
+      <li>Scoop the tray. Let it get grim and someone will use the floor instead.</li>
+      <li>PLAY drops a feather in the room. Drag it around, the cat chases, catches pay coins.</li>
+      <li>Petting has a limit. Push past it and she stalks off.</li>
+      <li>Nobody can die here. Neglect just gets you two very sulky cats.</li>
+    </ul>
+    <button id="help-close" class="wide">GOT IT</button>
+  </div>
+</div>
+
+<script src="js/sprites.js"></script>
+<script src="js/state.js"></script>
+<script src="js/room.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
